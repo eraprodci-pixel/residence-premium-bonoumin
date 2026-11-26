@@ -26,6 +26,25 @@
     lb.hidden = true; stage.innerHTML = ""; document.body.style.overflow = "";
     if (lastFocus) lastFocus.focus();
   }
+  /* Vidéo en plein écran, avec choix FR / EN si les deux versions existent */
+  function openVideo(fr, en) {
+    if (!fr && !en) return;
+    var html = '<div class="lb__frame" id="lbFrame">' + embed(fr || en) + "</div>";
+    if (fr && en) html += '<div class="lb__lang" role="group" aria-label="Langue de la vidéo"><button type="button" class="is-on" data-src="' + esc(fr) + '">Français</button><button type="button" data-src="' + esc(en) + '">English</button></div>';
+    openLb(html);
+    stage.querySelectorAll(".lb__lang button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        stage.querySelectorAll(".lb__lang button").forEach(function (x) { x.classList.toggle("is-on", x === b); });
+        $("#lbFrame").innerHTML = embed(b.getAttribute("data-src"));
+      });
+    });
+  }
+  function videoBtn(label, fr, en, cls) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = cls || "vbtn"; b.innerHTML = '<span class="vbtn__i" aria-hidden="true"></span>' + esc(label);
+    b.addEventListener("click", function () { openVideo(fr, en); });
+    return b;
+  }
   $("#lbClose").addEventListener("click", closeLb);
   lb.addEventListener("click", function (e) { if (e.target === lb) closeLb(); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !lb.hidden) closeLb(); });
@@ -51,15 +70,15 @@
 
   /* Capsules */
   var caps = $("#capsules");
+  var anyCap = (S.capsules || []).some(function (c) { return c.video || c.videoEn; });
+  if (!anyCap && S.hideEmptyCapsules) caps.hidden = true;
   (S.capsules || []).forEach(function (c) {
     var li = document.createElement("li");
     li.className = "capsule reveal" + (c.poster ? " has-poster" : "");
     li.innerHTML = '<button type="button" aria-label="Capsule : ' + esc(c.title) + '">' + (c.poster ? img(c.poster, "") : "") +
       '<span class="capsule__t"><b>Capsule</b>' + esc(c.title) + "</span></button>";
-    $("button", li).addEventListener("click", function () {
-      if (c.video) openLb('<div class="lb__frame">' + embed(c.video) + "</div>");
-    });
-    if (!c.video) $("button", li).style.cursor = "default";
+    $("button", li).addEventListener("click", function () { openVideo(c.video, c.videoEn); });
+    if (!c.video && !c.videoEn) $("button", li).style.cursor = "default";
     caps.appendChild(li);
   });
 
@@ -69,6 +88,19 @@
     var k = el.getAttribute("data-apt");
     if (apts[k]) el.innerHTML = img(apts[k], "Appartement " + names[k]);
   });
+
+  /* Vidéos des appartements et du bail professionnel */
+  var av = S.apartmentVideos || {};
+  Object.keys(av).forEach(function (k) {
+    var el = document.querySelector('[data-apt="' + k + '"]'); if (!el || !av[k].length) return;
+    var row = document.createElement("div"); row.className = "card__videos";
+    av[k].forEach(function (v) { if (v.video || v.videoEn) row.appendChild(videoBtn(v.label, v.video, v.videoEn)); });
+    el.parentNode.querySelector(".card__body").appendChild(row);
+  });
+  var lov = S.localisationVideo || {};
+  if (lov.video || lov.videoEn) $("#locVideo").appendChild(videoBtn(lov.label || "Voir la vidéo", lov.video, lov.videoEn));
+  var lv = S.leaseVideo || {};
+  if (lv.video || lv.videoEn) $("#lease").appendChild(videoBtn(lv.label || "Voir la vidéo", lv.video, lv.videoEn, "vbtn vbtn--lease"));
 
   /* Galerie */
   var gal = $("#gallery");

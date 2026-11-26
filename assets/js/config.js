@@ -19,19 +19,30 @@ window.SITE = {
   formEndpoint: "",
 
   /* Accueil : vidéo drone en boucle, sans son (mp4, idéalement < 8 Mo) + image de secours */
-  heroVideo: "",                        // ex. "assets/video/hero-drone.mp4"
-  heroPoster: "",                       // ex. "assets/img/hero.jpg"
+  heroVideo: "assets/video/hero.mp4",   // boucle drone, sans son
+  heroPoster: "assets/img/posters/hero.jpg",
 
   /* Vidéo de présentation (90 s) : lien YouTube, Vimeo ou fichier mp4 */
-  mainVideo: "",                        // ex. "https://www.youtube.com/watch?v=XXXX" ou "assets/video/presentation.mp4"
-  mainPoster: "",
+  mainVideo: "assets/video/presentation.mp4",   // ou un lien YouTube / Vimeo
+  mainPoster: "assets/img/posters/presentation.jpg",
 
-  /* Capsules : vidéo (lien ou fichier) + vignette */
+  /* Vidéo de la section Localisation (version française + version anglaise) */
+  localisationVideo: { label: "Voir la vidéo de localisation", video: "assets/video/localisation-fr.mp4", videoEn: "assets/video/localisation-en.mp4" },
+
+  /* Vidéos sous les cartes d'appartements, ex. f5: [{ label: "Visite guidée", video: "assets/video/visite-f5.mp4" }] */
+  apartmentVideos: { f2: [], f3: [], f5: [] },
+
+  /* Vidéo du bandeau « Bail d'habitation ou professionnel » */
+  leaseVideo: { label: "Voir la vidéo", video: "", videoEn: "" },
+
+  /* Capsules : vidéo FR (video), vidéo EN (videoEn) et vignette.
+   * La rangée reste masquée tant qu'aucune capsule n'a de vidéo. */
+  hideEmptyCapsules: true,
   capsules: [
-    { title: "Le F5+",                 video: "", poster: "" },
-    { title: "Le F3+",                 video: "", poster: "" },
-    { title: "Vie dans la résidence",  video: "", poster: "" },
-    { title: "Localisation",           video: "", poster: "" }
+    { title: "Le F5+",                 video: "", videoEn: "", poster: "" },
+    { title: "Le F3+",                 video: "", videoEn: "", poster: "" },
+    { title: "Vie dans la résidence",  video: "", videoEn: "", poster: "" },
+    { title: "Localisation",           video: "", videoEn: "", poster: "" }
   ],
 
   /* Photos des appartements */
