@@ -109,8 +109,8 @@
     var li = document.createElement("li");
     li.className = "reveal";
     if (g.src) {
-      li.innerHTML = '<button type="button" aria-label="Agrandir : ' + esc(g.label) + '">' + img(g.src, g.label) + "</button>";
-      $("button", li).addEventListener("click", function () { openLb('<img src="' + esc(g.src) + '" alt="' + esc(g.label) + '">'); });
+      li.innerHTML = '<button type="button" aria-label="Agrandir : ' + esc(g.label) + '">' + img(g.src, g.label) + '<span class="gal__l">' + esc(g.label) + "</span></button>";
+      $("button", li).addEventListener("click", function () { openLb('<figure class="lb__fig"><img src="' + esc(g.src) + '" alt="' + esc(g.label) + '"><figcaption>' + esc(g.label) + "</figcaption></figure>"); });
     } else {
       li.innerHTML = '<div class="ph"><span>PHOTO · ' + esc(g.label) + "</span></div>";
     }

@@ -53,18 +53,18 @@ window.SITE = {
   ],
 
   /* Photos des appartements */
-  apartments: { f2: "", f3: "", f5: "" },
+  apartments: { f2: "assets/img/photos/f2.jpg", f3: "assets/img/photos/f3.jpg", f5: "assets/img/photos/f5.jpg" },
 
   /* Galerie (8 photos, dans l'ordre de la maquette) */
   gallery: [
-    { label: "Façade",          src: "" },
-    { label: "Piscine",         src: "" },
-    { label: "Séjour",          src: "" },
-    { label: "Cuisine",         src: "" },
-    { label: "Suite parentale", src: "" },
-    { label: "Balcon et vue",   src: "" },
-    { label: "Salle de sport",  src: "" },
-    { label: "Espaces verts",   src: "" }
+    { label: "Façade",            src: "assets/img/photos/facade.jpg" },
+    { label: "Piscine",           src: "assets/img/photos/piscine.jpg" },
+    { label: "Séjour",            src: "assets/img/photos/sejour.jpg" },
+    { label: "Cuisine",           src: "assets/img/photos/cuisine.jpg" },
+    { label: "Suite parentale",   src: "assets/img/photos/suite.jpg" },
+    { label: "Balcon et vue",     src: "assets/img/photos/balcon-vue.jpg" },
+    { label: "Terrains de sport", src: "assets/img/photos/terrains-sport.jpg" },
+    { label: "Espaces verts",     src: "assets/img/photos/espaces-verts.jpg" }
   ],
 
   /* Carte Google Maps (recherche affichée dans la carte) */
