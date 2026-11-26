@@ -27,22 +27,29 @@ window.SITE = {
   mainPoster: "assets/img/posters/presentation.jpg",
 
   /* Vidéo de la section Localisation (version française + version anglaise) */
-  localisationVideo: { label: "Voir la vidéo de localisation", video: "assets/video/localisation-fr.mp4", videoEn: "assets/video/localisation-en.mp4" },
+  localisationVideo: { label: "Voir la vidéo de localisation", video: "", videoEn: "" },   // déjà dans les capsules
 
   /* Vidéos sous les cartes d'appartements, ex. f5: [{ label: "Visite guidée", video: "assets/video/visite-f5.mp4" }] */
-  apartmentVideos: { f2: [], f3: [], f5: [] },
+  apartmentVideos: {
+    f2: [],
+    f3: [],
+    f5: [
+      { label: "Visite guidée", video: "assets/video/visite-f5-presentateur.mp4" },
+      { label: "Visite complète", video: "assets/video/visite-f5-complete.mp4" }
+    ]
+  },
 
   /* Vidéo du bandeau « Bail d'habitation ou professionnel » */
   leaseVideo: { label: "Voir la vidéo", video: "", videoEn: "" },
 
   /* Capsules : vidéo FR (video), vidéo EN (videoEn) et vignette.
-   * La rangée reste masquée tant qu'aucune capsule n'a de vidéo. */
+   * Une capsule sans vidéo n'est pas affichée. */
   hideEmptyCapsules: true,
   capsules: [
-    { title: "Le F5+",                 video: "", videoEn: "", poster: "" },
-    { title: "Le F3+",                 video: "", videoEn: "", poster: "" },
+    { title: "Le F5+",                 video: "assets/video/capsule-f5.mp4", videoEn: "", poster: "assets/img/posters/capsule-f5.jpg" },
+    { title: "Le F3+",                 video: "assets/video/capsule-f3.mp4", videoEn: "", poster: "assets/img/posters/capsule-f3.jpg" },
     { title: "Vie dans la résidence",  video: "", videoEn: "", poster: "" },
-    { title: "Localisation",           video: "", videoEn: "", poster: "" }
+    { title: "Localisation",           video: "assets/video/localisation-fr.mp4", videoEn: "assets/video/localisation-en.mp4", poster: "assets/img/posters/capsule-loc.jpg" }
   ],
 
   /* Photos des appartements */

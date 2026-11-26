@@ -73,6 +73,7 @@
   var anyCap = (S.capsules || []).some(function (c) { return c.video || c.videoEn; });
   if (!anyCap && S.hideEmptyCapsules) caps.hidden = true;
   (S.capsules || []).forEach(function (c) {
+    if (S.hideEmptyCapsules && !c.video && !c.videoEn) return;
     var li = document.createElement("li");
     li.className = "capsule reveal" + (c.poster ? " has-poster" : "");
     li.innerHTML = '<button type="button" aria-label="Capsule : ' + esc(c.title) + '">' + (c.poster ? img(c.poster, "") : "") +
