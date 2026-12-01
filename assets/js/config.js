@@ -7,8 +7,8 @@
  */
 window.SITE = {
   /* Contacts */
-  whatsapp: "2250707593826",            // numéro international, sans + ni espaces
-  phones: ["07 07 59 38 26", "07 19 10 39 62"],
+  whatsapp: "2250759382662",            // numéro international, sans + ni espaces
+  phones: ["07 59 38 26 62"],          // 2e numéro : à confirmer avec M. AVLESSI
   email: "info.commercial@joelka.com",
   address: "",                          // adresse de Joelka Property Management (à fournir)
 

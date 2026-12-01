@@ -1,6 +1,6 @@
 # Résidence Premium Bonoumin — site page unique
 
-Site de présentation de la Résidence Premium Bonoumin (Riviera 2 – Bonoumin, Cocody), réalisé pour la journée portes ouvertes du 11 décembre 2026, d'après le contenu et la charte graphique fournis par la CRRAE-UMOA.
+Site de présentation de la Résidence Premium Bonoumin (Riviera 2 – Bonoumin, Cocody), réalisé pour la journée portes ouvertes du 11 décembre 2026, d'après le contenu et la charte graphique fournis par le client.
 
 Site statique : HTML, CSS et JavaScript, sans outil de compilation. Il se publie tel quel (Vercel, Netlify, GitHub Pages, ou n'importe quel hébergeur).
 
@@ -30,6 +30,6 @@ Conseils :
 
 ## Formulaire de visite
 
-Par défaut, la demande s'ouvre dans WhatsApp, prête à envoyer au 07 07 59 38 26.
+Par défaut, la demande s'ouvre dans WhatsApp, prête à envoyer au 07 59 38 26 62.
 
 Pour recevoir les demandes par e-mail, renseigner `formEndpoint` dans `config.js` avec l'adresse d'un service de formulaire (par exemple FormSubmit ou Formspree).
