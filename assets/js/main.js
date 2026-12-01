@@ -120,7 +120,7 @@
   /* Carte */
   if (S.mapQuery) {
     $("#map").innerHTML = '<iframe title="Carte : Résidence Premium Bonoumin, Riviera 2 – Bonoumin, Cocody" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=' +
-      encodeURIComponent(S.mapQuery) + '&z=15&output=embed"></iframe>';
+      encodeURIComponent(S.mapQuery) + '&z=16&output=embed"></iframe>';
   }
 
   /* Coordonnées et WhatsApp */

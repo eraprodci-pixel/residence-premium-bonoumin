@@ -68,5 +68,5 @@ window.SITE = {
   ],
 
   /* Carte Google Maps (recherche affichée dans la carte) */
-  mapQuery: "Riviera Bonoumin, Cocody, Abidjan"
+  mapQuery: "5.35573,-3.97439"
 };
