@@ -90,6 +90,14 @@
     if (apts[k]) el.innerHTML = img(apts[k], "Appartement " + names[k]);
   });
 
+  /* Disponibilité des appartements */
+  var avail = S.availability || {}, statusLabels = { disponible: "Disponible", bientot: "Bientôt disponible", indisponible: "Indisponible" };
+  document.querySelectorAll("[data-apt]").forEach(function (el) {
+    var st = avail[el.getAttribute("data-apt")]; if (!statusLabels[st]) return;
+    var b = document.createElement("p"); b.className = "status status--" + st; b.textContent = statusLabels[st];
+    el.parentNode.insertBefore(b, el);
+  });
+
   /* Vidéos des appartements et du bail professionnel */
   var av = S.apartmentVideos || {};
   Object.keys(av).forEach(function (k) {

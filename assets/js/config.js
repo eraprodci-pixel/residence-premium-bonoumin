@@ -53,6 +53,9 @@ window.SITE = {
   ],
 
   /* Photos des appartements */
+  /* Disponibilité de chaque type d'appartement :
+     "disponible", "bientot" (à venir) ou "indisponible". */
+  availability: { f2: "bientot", f3: "disponible", f5: "disponible" },
   apartments: { f2: "assets/img/photos/f2.jpg", f3: "assets/img/photos/f3.jpg", f5: "assets/img/photos/f5.jpg" },
 
   /* Galerie (8 photos, dans l'ordre de la maquette) */
